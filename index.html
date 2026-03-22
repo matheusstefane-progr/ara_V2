@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARA Studio — Architectural Visualization</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',sans-serif;font-weight:300;background:#F5F3EF;color:#111;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+
+:root{
+  --cream:#F5F3EF;
+  --cream2:#E8E4DD;
+  --green:#2B4337;
+  --deep:#0e1a12;
+  --mid:#1a2d22;
+  --gold:#C49F61;
+  --muted:#7a7870;
+  --px:clamp(36px,6.5vw,108px);
+}
+
+/* ── HEADER ─────────────────────────────── */
+#hdr{
+  position:fixed;inset:0 0 auto;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:26px var(--px);
+  transition:padding .5s ease,background .5s ease,border-color .5s ease;
+}
+#hdr.s{
+  padding:15px var(--px);
+  background:rgba(242,239,233,.96);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(43,67,55,.07);
+}
+/* Full logo image in header — white on dark, colored on light */
+.hdr-logo-img{
+  height:30px;width:auto;
+  transition:opacity .4s;
+}
+.hdr-nav{display:flex;gap:46px}
+.hdr-nav a{
+  font-size:8.5px;font-weight:400;letter-spacing:.35em;
+  text-transform:uppercase;color:rgba(255,255,255,.55);
+  transition:color .3s;position:relative;
+}
+.hdr-nav a::after{
+  content:'';position:absolute;bottom:-3px;left:0;
+  width:0;height:1px;background:var(--gold);
+  transition:width .4s ease;
+}
+.hdr-nav a:hover{color:rgba(255,255,255,.9)}
+.hdr-nav a:hover::after{width:100%}
+#hdr.s .hdr-nav a{color:var(--muted)}
+#hdr.s .hdr-nav a:hover{color:var(--green)}
+
+/* ── HERO ───────────────────────────────── */
+.hero{
+  position:relative;height:100svh;min-height:700px;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:linear-gradient(158deg,#070f09 0%,#1a2d22 38%,#2B4337 68%,#172518 100%);
+}
+/* Cinematic light ray */
+.hero-ray{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 55% 70% at 72% 30%,rgba(196,159,97,.07) 0%,transparent 65%);
+  animation:rayDrift 20s ease-in-out infinite alternate;
+}
+@keyframes rayDrift{
+  from{transform:translate(0,0) rotate(-3deg)}
+  to  {transform:translate(-5%,3%) rotate(3deg)}
+}
+/* Oversized watermark — full logo, 5.5% opacity */
+.hero-wm{
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:clamp(420px,60vw,780px);
+  height:auto;opacity:.065;
+  pointer-events:none;user-select:none;
+  animation:wmBreath 30s ease-in-out infinite alternate;
+}
+@keyframes wmBreath{
+  from{opacity:.052;transform:translate(-50%,-50%) scale(1)}
+  to  {opacity:.068;transform:translate(-50%,-50%) scale(1.02)}
+}
+/* Film grain */
+.hero-grain{
+  position:absolute;inset:0;opacity:.032;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size:160px;
+}
+.hero-vign{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 95% 85% at 50% 50%,transparent 45%,rgba(7,15,9,.7) 100%);
+}
+.hero-bottom-fade{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(7,15,9,.85) 0%,transparent 38%);
+}
+
+.hero-content{
+  position:relative;z-index:2;
+  display:flex;flex-direction:column;
+  align-items:center;text-align:center;
+}
+.hero-logo{
+  width:clamp(260px,32vw,480px);
+  height:auto;margin-bottom:62px;
+  animation:rise 2.2s .05s cubic-bezier(.16,.84,.44,1) both;
+}
+/* Italic eyebrow in Cormorant — restrained */
+.hero-eyebrow{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(12px,1.3vw,17px);
+  font-weight:300;font-style:italic;
+  letter-spacing:.14em;
+  color:rgba(255,255,255,.32);
+  margin-bottom:22px;
+  animation:rise 2.2s .35s cubic-bezier(.16,.84,.44,1) both;
+}
+/* Main statement — two words, maximum weight */
+.hero-stmt{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(44px,7.5vw,104px);
+  font-weight:300;line-height:1.0;
+  letter-spacing:-.02em;color:white;
+  margin-bottom:14px;
+  animation:rise 2.2s .5s cubic-bezier(.16,.84,.44,1) both;
+}
+.hero-stmt em{
+  font-style:italic;
+  color:rgba(196,159,97,.65);
+  display:block;
+}
+.hero-rule{
+  width:28px;height:1px;
+  background:rgba(196,159,97,.45);
+  margin:0 auto 48px;
+  animation:rise 2.2s .7s cubic-bezier(.16,.84,.44,1) both;
+}
+.hero-cta{
+  display:inline-flex;align-items:center;gap:18px;
+  padding:15px 44px;
+  border:1px solid rgba(255,255,255,.18);
+  font-size:8.5px;font-weight:400;letter-spacing:.42em;
+  text-transform:uppercase;color:rgba(255,255,255,.75);
+  transition:background .4s,border-color .4s,color .4s,gap .35s;
+  animation:rise 2.2s .88s cubic-bezier(.16,.84,.44,1) both;
+}
+.hero-cta:hover{background:var(--gold);border-color:var(--gold);color:#fff;gap:28px}
+@keyframes rise{
+  from{opacity:0;transform:translateY(40px)}
+  to  {opacity:1;transform:translateY(0)}
+}
+
+/* Scroll indicator */
+.scroll-cue{
+  position:absolute;bottom:44px;left:50%;
+  transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:11px;
+  animation:rise 2.2s 1.4s both;
+}
+.scroll-line{
+  width:1px;height:50px;
+  background:linear-gradient(to bottom,rgba(196,159,97,.55),transparent);
+  animation:drip 2.6s ease-in-out infinite;
+  transform-origin:top;
+}
+@keyframes drip{
+  0%  {transform:scaleY(0);opacity:0}
+  40% {transform:scaleY(1);opacity:1}
+  80% {transform:scaleY(1);opacity:0;transform-origin:bottom}
+  100%{transform:scaleY(0);opacity:0;transform-origin:bottom}
+}
+.scroll-cue span{
+  font-size:7px;letter-spacing:.48em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.2);
+}
+
+/* ── SHARED ─────────────────────────────── */
+.sec{padding:clamp(96px,12vw,176px) var(--px)}
+.eyebrow{
+  font-size:8.5px;font-weight:400;letter-spacing:.48em;
+  text-transform:uppercase;color:var(--gold);
+  display:block;margin-bottom:16px;
+}
+.tick{
+  display:block;width:24px;height:1px;
+  background:var(--gold);margin:0 0 38px;
+}
+
+/* ── FADE REVEAL ────────────────────────── */
+.f{opacity:0;transform:translateY(26px);transition:opacity 1.1s ease,transform 1.1s ease}
+.f.in{opacity:1;transform:none}
+.f.d1{transition-delay:.18s}
+.f.d2{transition-delay:.36s}
+.f.d3{transition-delay:.54s}
+
+/* ── ABOUT ──────────────────────────────── */
+.about{
+  background:var(--cream);
+  display:grid;grid-template-columns:1fr 1.5fr;
+  gap:clamp(60px,10vw,160px);align-items:start;
+}
+.about-pull{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(28px,3.4vw,50px);
+  font-weight:300;line-height:1.3;
+  color:var(--green);letter-spacing:.005em;
+}
+.about-pull em{
+  font-style:italic;
+  color:rgba(43,67,55,.32);display:block;
+}
+.about-body{
+  font-size:13px;line-height:2.1;
+  color:var(--muted);letter-spacing:.03em;
+  margin-bottom:26px;
+}
+.about-body:last-of-type{margin-bottom:48px}
+.inline-link{
+  display:inline-flex;align-items:center;gap:16px;
+  font-size:8.5px;letter-spacing:.38em;text-transform:uppercase;
+  color:var(--green);border-bottom:1px solid rgba(196,159,97,.4);
+  padding-bottom:5px;
+  transition:gap .35s,border-color .3s;
+}
+.inline-link:hover{gap:24px;border-color:var(--gold)}
+
+/* ── METRICS BAND ───────────────────────── */
+.band{
+  background:var(--deep);
+  padding:clamp(36px,5vw,60px) var(--px);
+  display:flex;align-items:center;
+  justify-content:center;gap:0;
+}
+.band-item{
+  flex:1;text-align:center;
+  padding:0 clamp(20px,4vw,64px);
+  border-right:1px solid rgba(255,255,255,.05);
+}
+.band-item:last-child{border-right:none}
+.band-n{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(40px,5.5vw,64px);font-weight:300;
+  color:white;line-height:1;
+}
+.band-n sup{font-size:.42em;color:var(--gold);vertical-align:super}
+.band-l{
+  font-size:8px;letter-spacing:.3em;text-transform:uppercase;
+  color:rgba(255,255,255,.25);margin-top:10px;
+}
+
+/* ── PORTFOLIO ──────────────────────────── */
+.portfolio{
+  background:var(--mid);
+  padding-bottom:0;
+  margin-top:40px;
+}
+.port-hd{
+  padding:clamp(96px,12vw,176px) var(--px) clamp(52px,6vw,88px);
+  display:flex;justify-content:space-between;align-items:flex-end;
+  flex-wrap:wrap;gap:28px;
+}
+.port-hd h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(44px,6vw,80px);
+  font-weight:300;line-height:1.04;
+  color:white;letter-spacing:-.015em;
+}
+.port-hd h2 em{font-style:italic;color:rgba(255,255,255,.25)}
+
+/* Each project: full-width editorial case study */
+.case{
+  display:grid;grid-template-columns:3fr 2fr;
+  min-height:clamp(460px,55vh,620px);
+  cursor:pointer;overflow:hidden;
+  border-top:1px solid rgba(255,255,255,.04);
+  transition:background .5s;
+}
+.case:last-child{border-bottom:1px solid rgba(255,255,255,.04)}
+.case:nth-child(even){grid-template-columns:2fr 3fr}
+.case:nth-child(even) .case-img{order:2}
+.case:nth-child(even) .case-info{order:1}
+
+/* ── RENDER PLACEHOLDERS — painterly CSS ── */
+/* These use layered gradients + pseudo-elements to simulate depth/atmosphere */
+.render{
+  position:absolute;inset:0;
+  transition:transform 1.2s cubic-bezier(.16,.84,.44,1);
+}
+.case:hover .render{transform:scale(1.04)}
+
+/* Project 01 — exterior, late afternoon concrete */
+.r1{
+  background:
+    radial-gradient(ellipse 40% 55% at 72% 28%,rgba(220,195,155,.18) 0%,transparent 55%),
+    radial-gradient(ellipse 60% 40% at 20% 80%,rgba(10,18,12,.9) 0%,transparent 60%),
+    linear-gradient(172deg,#0a1209 0%,#1a2d1e 22%,#243d2a 45%,#1c3222 65%,#0e1a10 100%);
+}
+/* horizontal concrete slab lines */
+.r1::before{
+  content:'';position:absolute;
+  inset:0;
+  background:
+    linear-gradient(to bottom,
+      transparent 18%,rgba(255,255,255,.022) 18.3%,transparent 18.6%,
+      transparent 34%,rgba(255,255,255,.016) 34.3%,transparent 34.6%,
+      transparent 52%,rgba(255,255,255,.012) 52.3%,transparent 52.6%,
+      transparent 68%,rgba(255,255,255,.01) 68.3%,transparent 68.6%
+    );
+}
+/* warm light patch — afternoon sun */
+.r1::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 30% 50% at 68% 22%,rgba(196,159,97,.14) 0%,transparent 50%);
+}
+
+/* Project 02 — interior, linen + stone, diffuse */
+.r2{
+  background:
+    radial-gradient(ellipse 50% 60% at 35% 40%,rgba(210,195,172,.12) 0%,transparent 55%),
+    radial-gradient(ellipse 70% 50% at 75% 75%,rgba(6,12,8,.85) 0%,transparent 55%),
+    linear-gradient(145deg,#0c1710 0%,#172718 20%,#1e3524 40%,#15261a 70%,#0a1209 100%);
+}
+/* vertical window light */
+.r2::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to right,
+    transparent 25%,
+    rgba(232,218,195,.07) 32%,
+    rgba(232,218,195,.11) 36%,
+    rgba(232,218,195,.07) 40%,
+    transparent 50%,
+    rgba(232,218,195,.05) 55%,
+    rgba(232,218,195,.08) 58%,
+    rgba(232,218,195,.05) 62%,
+    transparent 70%
+  );
+}
+/* floor reflection */
+.r2::after{
+  content:'';position:absolute;
+  inset:55% 0 0 0;
+  background:linear-gradient(to bottom,
+    rgba(196,159,97,.04) 0%,
+    transparent 100%
+  );
+  mix-blend-mode:screen;
+}
+
+/* Project 03 — concept, aperture/shadow study */
+.r3{
+  background:
+    radial-gradient(ellipse 35% 70% at 50% 50%,rgba(170,155,130,.1) 0%,transparent 50%),
+    linear-gradient(178deg,#08120a 0%,#0e1c12 30%,#182918 55%,#0a1209 100%);
+}
+/* dramatic vertical aperture slit */
+.r3::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to right,
+    rgba(0,0,0,.6) 0%,
+    rgba(0,0,0,.4) 40%,
+    rgba(196,159,97,.16) 48%,
+    rgba(232,218,195,.18) 50%,
+    rgba(196,159,97,.16) 52%,
+    rgba(0,0,0,.4) 60%,
+    rgba(0,0,0,.6) 100%
+  );
+}
+/* scattered shadow on floor */
+.r3::after{
+  content:'';position:absolute;
+  inset:60% 20% 0 20%;
+  background:radial-gradient(ellipse at 50% 0%,rgba(196,159,97,.12) 0%,transparent 70%);
+}
+
+.case-img{
+  position:relative;overflow:hidden;
+}
+.img-veil{
+  position:absolute;inset:0;
+  background:linear-gradient(to right,transparent 50%,rgba(14,26,18,.45) 100%);
+  transition:opacity .5s;
+}
+.case:nth-child(even) .img-veil{
+  background:linear-gradient(to left,transparent 50%,rgba(14,26,18,.45) 100%);
+}
+.case:hover .img-veil{opacity:.6}
+
+/* Case info panel */
+.case-info{
+  display:flex;flex-direction:column;
+  justify-content:space-between;
+  padding:clamp(40px,5vw,72px) clamp(36px,4vw,60px);
+  background:rgba(255,255,255,.02);
+  border-left:1px solid rgba(255,255,255,.035);
+  transition:background .5s;
+}
+.case:nth-child(even) .case-info{
+  border-left:none;border-right:1px solid rgba(255,255,255,.035);
+}
+.case:hover .case-info{background:rgba(255,255,255,.038)}
+
+.case-meta{display:flex;justify-content:space-between;align-items:flex-start}
+.case-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:10.5px;color:var(--gold);
+  letter-spacing:.22em;opacity:.6;
+}
+.case-yr{
+  font-size:8px;color:rgba(255,255,255,.18);
+  letter-spacing:.2em;
+}
+.case-body{padding-top:48px}
+.case-cat{
+  font-size:8px;letter-spacing:.4em;text-transform:uppercase;
+  color:rgba(196,159,97,.45);margin-bottom:16px;display:block;
+}
+.case-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(30px,3.5vw,52px);font-weight:300;
+  color:white;line-height:1.06;
+  margin-bottom:22px;letter-spacing:-.01em;
+}
+.case-concept{
+  font-size:12px;line-height:1.95;
+  color:rgba(255,255,255,.32);
+  letter-spacing:.025em;max-width:320px;
+  margin-bottom:36px;
+}
+.case-cue{
+  display:inline-flex;align-items:center;gap:14px;
+  font-size:8px;letter-spacing:.35em;text-transform:uppercase;
+  color:rgba(255,255,255,.25);
+  opacity:0;transform:translateX(-10px);
+  transition:opacity .5s,transform .5s;
+}
+.case:hover .case-cue{opacity:1;transform:none}
+.cue-line{
+  display:block;width:20px;height:1px;background:var(--gold);
+  transition:width .5s;
+}
+.case:hover .cue-line{width:36px}
+
+/* ── MODAL ──────────────────────────────── */
+.modal-ov{
+  position:fixed;inset:0;z-index:400;
+  background:rgba(8,14,10,.97);
+  backdrop-filter:blur(22px);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;
+  transition:opacity .5s;
+}
+.modal-ov.open{opacity:1;pointer-events:all}
+.modal{
+  width:min(92vw,1160px);max-height:90svh;
+  overflow-y:auto;background:#0a1410;
+  border:1px solid rgba(255,255,255,.055);
+  transform:translateY(32px) scale(.97);
+  transition:transform .55s cubic-bezier(.16,.84,.44,1);
+  scrollbar-width:thin;scrollbar-color:rgba(196,159,97,.2) transparent;
+}
+.modal-ov.open .modal{transform:none}
+.modal-bar{
+  position:sticky;top:0;z-index:2;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:20px 40px;background:#0a1410;
+  border-bottom:1px solid rgba(255,255,255,.04);
+}
+.modal-lbl{font-size:8px;letter-spacing:.4em;text-transform:uppercase;color:rgba(255,255,255,.2)}
+.modal-x{
+  background:none;border:none;cursor:pointer;
+  font-size:8px;letter-spacing:.3em;text-transform:uppercase;
+  color:rgba(255,255,255,.3);font-family:'Jost',sans-serif;
+  display:flex;align-items:center;gap:10px;
+  transition:color .25s;
+}
+.modal-x:hover{color:var(--gold)}
+.m-body{padding:clamp(32px,5vw,60px)}
+.m-cat{font-size:8px;letter-spacing:.45em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:18px}
+.m-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(38px,6vw,70px);font-weight:300;
+  color:white;margin-bottom:34px;line-height:1.04;
+}
+.m-concept{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(17px,2vw,24px);font-weight:300;font-style:italic;
+  color:rgba(255,255,255,.52);line-height:1.72;
+  max-width:620px;margin-bottom:56px;
+  border-left:1px solid var(--gold);padding-left:28px;
+}
+.m-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.m-slot{aspect-ratio:4/3;overflow:hidden}
+.m-slot:first-child{grid-column:1/-1;aspect-ratio:16/7}
+.m-fill{width:100%;height:100%}
+
+/* ── SERVICES ───────────────────────────── */
+.services{
+  background:var(--cream);
+  display:grid;grid-template-columns:1fr 2.4fr;
+  gap:clamp(64px,10vw,160px);align-items:start;
+}
+.svc-list{display:flex;flex-direction:column}
+.svc{
+  padding:40px 0;
+  border-bottom:1px solid rgba(43,67,55,.08);
+  display:grid;grid-template-columns:48px 1fr;
+  gap:28px;align-items:start;
+}
+.svc:first-child{border-top:1px solid rgba(43,67,55,.08)}
+.svc-n{
+  font-family:'Cormorant Garamond',serif;
+  font-size:11.5px;color:var(--gold);
+  letter-spacing:.12em;padding-top:4px;
+}
+.svc-t{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(20px,2.2vw,30px);font-weight:400;
+  color:var(--green);margin-bottom:13px;
+  transition:letter-spacing .5s;
+}
+.svc:hover .svc-t{letter-spacing:.03em}
+.svc-d{font-size:12.5px;line-height:1.95;color:var(--muted);max-width:440px}
+
+/* ── CONTACT ────────────────────────────── */
+.contact{
+  background:var(--green);
+  text-align:center;position:relative;overflow:hidden;
+}
+/* top light thread */
+.contact::before{
+  content:'';position:absolute;
+  top:0;left:50%;transform:translateX(-50%);
+  width:1px;height:90px;
+  background:linear-gradient(to bottom,rgba(196,159,97,.5),transparent);
+}
+.c-grain{
+  position:absolute;inset:0;opacity:.022;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size:160px;
+}
+.c-inner{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center}
+.contact .eyebrow{color:rgba(196,159,97,.5);margin-bottom:30px}
+.c-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(44px,8vw,108px);font-weight:300;
+  color:white;line-height:1.0;letter-spacing:-.022em;
+  margin-bottom:20px;
+}
+.c-title em{font-style:italic;color:rgba(255,255,255,.28)}
+.c-note{
+  font-size:11px;color:rgba(255,255,255,.3);
+  letter-spacing:.12em;margin-bottom:68px;
+}
+.c-btns{
+  display:flex;gap:12px;flex-wrap:wrap;
+  justify-content:center;margin-bottom:88px;
+}
+.btn-o{
+  padding:17px 52px;
+  background:transparent;border:1px solid rgba(255,255,255,.2);
+  font-size:8.5px;font-weight:400;letter-spacing:.35em;
+  text-transform:uppercase;color:rgba(255,255,255,.75);
+  transition:background .4s,border-color .4s,color .4s;
+}
+.btn-o:hover{background:white;color:var(--green);border-color:white}
+.btn-g{
+  padding:17px 52px;
+  background:var(--gold);border:1px solid var(--gold);
+  font-size:8.5px;font-weight:400;letter-spacing:.35em;
+  text-transform:uppercase;color:white;
+  transition:background .4s,border-color .4s;
+}
+.btn-g:hover{background:#a8853f;border-color:#a8853f}
+
+/* ── FOOTER ─────────────────────────────── */
+footer{background:var(--deep);padding:72px var(--px) 48px}
+.ftr{display:flex;flex-direction:column;align-items:center;gap:48px}
+.ftr-logo{height:80px;width:auto;opacity:.48}
+.ftr-rule{width:100%;height:1px;background:rgba(255,255,255,.04)}
+.ftr-nav{display:flex;gap:44px;flex-wrap:wrap;justify-content:center}
+.ftr-nav a{
+  font-size:8px;letter-spacing:.32em;text-transform:uppercase;
+  color:rgba(255,255,255,.2);transition:color .25s;
+}
+.ftr-nav a:hover{color:var(--gold)}
+.ftr-bot{
+  display:flex;justify-content:space-between;align-items:center;
+  width:100%;flex-wrap:wrap;gap:12px;
+}
+.ftr-c{font-size:9px;color:rgba(255,255,255,.15);letter-spacing:.1em}
+.ftr-s{display:flex;gap:30px}
+.ftr-s a{
+  font-size:8px;letter-spacing:.25em;text-transform:uppercase;
+  color:rgba(255,255,255,.15);transition:color .25s;
+}
+.ftr-s a:hover{color:var(--gold)}
+
+/* ── RESPONSIVE ─────────────────────────── */
+@media(max-width:900px){
+  .about,.services{grid-template-columns:1fr}
+  .case{grid-template-columns:1fr;min-height:auto}
+  .case .case-img{order:1!important;aspect-ratio:16/10}
+  .case .case-info{order:2!important;border:none!important}
+  .m-grid{grid-template-columns:1fr}
+  .m-slot:first-child{aspect-ratio:16/9}
+  .m-body{padding:28px}
+  .hdr-nav{display:none}
+  .band-item{padding:0 20px}
+}
+/* ── LANGUAGE SWITCHER ───────────────────── */
+.lang-sw{
+  display:flex;align-items:center;gap:0;
+  border:1px solid rgba(255,255,255,.2);
+  overflow:hidden;transition:border-color .35s;
+}
+#hdr.s .lang-sw{border-color:rgba(43,67,55,.18)}
+.lang-btn{
+  background:none;border:none;cursor:pointer;
+  font-family:'Jost',sans-serif;
+  font-size:8px;font-weight:400;letter-spacing:.25em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.45);
+  padding:6px 11px;
+  transition:background .25s,color .25s;
+  line-height:1;
+}
+.lang-btn.active{
+  background:rgba(255,255,255,.12);
+  color:rgba(255,255,255,.9);
+}
+#hdr.s .lang-btn{color:rgba(43,67,55,.4)}
+#hdr.s .lang-btn.active{
+  background:var(--green);color:white;
+}
+.lang-div{
+  width:1px;height:16px;
+  background:rgba(255,255,255,.2);
+  transition:background .35s;
+}
+#hdr.s .lang-div{background:rgba(43,67,55,.15)}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="hdr">
+  <a href="#">
+    <img id="hdrLogo" class="hdr-logo-img"
+         src="assets/ara-logo-white.png"
+         alt="ARA Studio">
+  </a>
+  <nav class="hdr-nav">
+    <a href="#work" data-i18n="nav_work">Work</a>
+    <a href="#studio" data-i18n="nav_studio">Studio</a>
+    <a href="#services" data-i18n="nav_services">Services</a>
+    <a href="#contact" data-i18n="nav_contact">Contact</a>
+  </nav>
+  <div class="lang-sw">
+    <button class="lang-btn active" id="btnEN" onclick="setLang('en')">EN</button>
+    <div class="lang-div"></div>
+    <button class="lang-btn" id="btnPT" onclick="setLang('pt')">PT</button>
+  </div>
+</header>
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-ray"></div>
+  <img class="hero-wm"
+       src="assets/ara-logo-white.png"
+       alt="" aria-hidden="true">  <div class="hero-grain"></div>
+  <div class="hero-vign"></div>
+  <div class="hero-bottom-fade"></div>
+
+  <div class="hero-content">
+    <img class="hero-logo"
+         src="assets/ara-logo-white.png"
+         alt="ARA Studio">
+    <p class="hero-eyebrow" data-i18n="hero_eyebrow">Boutique architectural visualization</p>
+    <h1 class="hero-stmt">
+      <span data-i18n="hero_stmt1">Silence</span><br>
+      <em data-i18n="hero_stmt2">made visible.</em>
+    </h1>
+    <div class="hero-rule"></div>
+    <a href="#work" class="hero-cta">View Work &thinsp;&thinsp;→</a>
+  </div>
+
+  <div class="scroll-cue">
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about sec" id="studio">
+  <div>
+    <span class="eyebrow f" data-i18n="about_eyebrow">The Studio</span>
+    <div class="tick f d1"></div>
+    <p class="about-pull f d1">
+      <span data-i18n="about_pull1">Architecture<br>interpreted,</span><br>
+      <em data-i18n="about_pull2">not merely<br>depicted.</em>
+    </p>
+  </div>
+  <div class="f d2">
+    <p class="about-body" data-i18n="about_p1">
+      ARA Studio was founded on a single conviction: that a visualization is never neutral. Every image carries a position — on light, on atmosphere, on what architecture feels like before it is inhabited. We make that position deliberate.
+    </p>
+    <p class="about-body" data-i18n="about_p2">
+      Our practice is slow by design. We read a project carefully, study its geometry and material logic, and then work to produce images that hold that logic inside them — images that feel earned, not generated.
+    </p>
+    <p class="about-body" data-i18n="about_p3">
+      We collaborate with architects, interior designers and developers who understand that visualization is a form of thinking, not a finishing step.
+    </p>
+    <a href="#contact" class="inline-link" data-i18n="about_cta">Work with us →</a>
+  </div>
+</section>
+
+<!-- METRICS BAND -->
+<div class="band">
+  <div class="band-item f">
+    <div class="band-n">120<sup>+</sup></div>
+    <div class="band-l" data-i18n="stat1">Projects visualized</div>
+  </div>
+  <div class="band-item f d1">
+    <div class="band-n">8<sup>+</sup></div>
+    <div class="band-l" data-i18n="stat2">Years of practice</div>
+  </div>
+  <div class="band-item f d2">
+    <div class="band-n">3</div>
+    <div class="band-l" data-i18n="stat3">Continents served</div>
+  </div>
+</div>
+
+<!-- PORTFOLIO -->
+<section class="portfolio" id="work">
+  <div class="port-hd">
+    <div>
+      <span class="eyebrow f" data-i18n="port_eyebrow">Selected Work</span>
+      <h2 class="f d1">Case<br><em>Studies</em></h2>
+    </div>
+    <a href="#contact" class="inline-link f d1"
+        style="color:rgba(255,255,255,.3);border-color:rgba(196,159,97,.28)"
+        data-i18n="port_cta">Start a Project →
+    </a>
+  </div>
+
+  <!-- Case 01 — Exterior, afternoon light -->
+  <div class="case f" data-p="0">
+    <div class="case-img">
+      <div class="render r1"></div>
+      <div class="img-veil"></div>
+    </div>
+    <div class="case-info">
+      <div class="case-meta">
+        <span class="case-num">01</span>
+        <span class="case-yr">2024</span>
+      </div>
+      <div class="case-body">
+        <span class="case-cat" data-i18n="p1_cat">Residential Exterior · Serra Gaúcha</span>
+        <h3 class="case-name">Casa Serrana</h3>
+        <p class="case-concept" data-i18n="p1_concept">Concrete meeting the landscape in the last hour of afternoon light. The image was built around a single moment — the precise quality of golden light on raw material, and how silence becomes visible when shadow is given space.</p>
+        <span class="case-cue">
+          <span class="cue-line"></span>
+          <span data-i18n="view_case">View Case Study</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Case 02 — Interior, diffuse morning -->
+  <div class="case f d1" data-p="1">
+    <div class="case-img">
+      <div class="render r2"></div>
+      <div class="img-veil"></div>
+    </div>
+    <div class="case-info">
+      <div class="case-meta">
+        <span class="case-num">02</span>
+        <span class="case-yr">2024</span>
+      </div>
+      <div class="case-body">
+        <span class="case-cat" data-i18n="p2_cat">Interior Atmosphere · São Paulo</span>
+        <h3 class="case-name">Forma Interior</h3>
+        <p class="case-concept" data-i18n="p2_concept">Morning light diffused through linen onto stone. Nothing placed for effect. The image focuses on the hour before the space is occupied — the materiality of surfaces before they bear the weight of use.</p>
+        <span class="case-cue">
+          <span class="cue-line"></span>
+          <span data-i18n="view_case">View Case Study</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Case 03 — Concept, aperture study -->
+  <div class="case f d2" data-p="2">
+    <div class="case-img">
+      <div class="render r3"></div>
+      <div class="img-veil"></div>
+    </div>
+    <div class="case-info">
+      <div class="case-meta">
+        <span class="case-num">03</span>
+        <span class="case-yr">2023</span>
+      </div>
+      <div class="case-body">
+        <span class="case-cat" data-i18n="p3_cat">Concept Imagery · São Paulo</span>
+        <h3 class="case-name">Luz Apartment</h3>
+        <p class="case-concept" data-i18n="p3_concept">A study in controlled light deprivation. Produced in dialogue with the architect at schematic stage — before final plans were drawn. The aperture is not decoration. It is the entire argument of the project.</p>
+        <span class="case-cue">
+          <span class="cue-line"></span>
+          <span data-i18n="view_case">View Case Study</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services sec" id="services">
+  <div>
+    <span class="eyebrow f" data-i18n="svc_eyebrow">What we do</span>
+    <div class="tick f d1"></div>
+    <p class="about-pull f d1">
+      <span data-i18n="svc_pull1">Three disciplines.</span><br>
+      <em data-i18n="svc_pull2">One<br>attention.</em>
+    </p>
+  </div>
+  <div class="svc-list f d2">
+    <div class="svc">
+      <div class="svc-n">01</div>
+      <div>
+        <h3 class="svc-t" data-i18n="svc1_t">Architectural Visualization</h3>
+        <p class="svc-d" data-i18n="svc1_d">High-resolution still imagery produced with the same degree of intention applied to the architecture itself. Light, framing and atmosphere are primary — technical precision follows, not the other way around.</p>
+      </div>
+    </div>
+    <div class="svc">
+      <div class="svc-n">02</div>
+      <div>
+        <h3 class="svc-t" data-i18n="svc2_t">Interior Atmosphere</h3>
+        <p class="svc-d" data-i18n="svc2_d">Interiors rendered through the logic of light and material rather than surface perfection. We work to produce images that feel inhabited — spaces that carry time, weight and atmosphere before anyone has entered them.</p>
+      </div>
+    </div>
+    <div class="svc">
+      <div class="svc-n">03</div>
+      <div>
+        <h3 class="svc-t" data-i18n="svc3_t">Concept Imagery</h3>
+        <p class="svc-d" data-i18n="svc3_d">Images produced at the thinking stage — not to present, but to test. Made in dialogue with the design, they help architects and designers understand what they are making before committing to it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact sec" id="contact">
+  <div class="c-grain"></div>
+  <div class="c-inner">
+    <span class="eyebrow f" data-i18n="contact_eyebrow">Get in Touch</span>
+    <h2 class="c-title f d1">
+      <span data-i18n="contact_title">Available for<br><em>selected</em><br>projects worldwide</span>
+    </h2>
+    <p class="c-note f d2"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="5d35383131321d3c2f3c2e2928393432733e3230">[email&#160;protected]</a></p>
+    <div class="c-btns f d2">
+      <a href="/cdn-cgi/l/email-protection#c0a8a5acacaf80a1b2a1b3b4b5a4a9afeea3afad" class="btn-o" data-i18n="contact_email">Send an Email</a>
+      <a href="https://wa.me/5511999999999" class="btn-g" target="_blank">WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ftr">
+    <img class="ftr-logo"
+         src="assets/ara-logo-white.png"
+         alt="ARA Studio">
+    <nav class="ftr-nav">
+      <a href="#work"     data-i18n="nav_work">Work</a>
+      <a href="#studio"   data-i18n="nav_studio">Studio</a>
+      <a href="#services" data-i18n="nav_services">Services</a>
+      <a href="#contact"  data-i18n="nav_contact">Contact</a>
+    </nav>
+    <div class="ftr-rule"></div>
+    <div class="ftr-bot">
+      <p class="ftr-c" data-i18n="footer_copy">© 2025 ARA Studio. All rights reserved.</p>
+      <div class="ftr-s">
+        <a href="#">Instagram</a>
+        <a href="#">Behance</a>
+        <a href="#">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-ov" id="modal">
+  <div class="modal">
+    <div class="modal-bar">
+      <span class="modal-lbl">Case Study</span>
+      <button class="modal-x" id="mclose">
+        <span style="font-size:20px;font-weight:200;line-height:1">×</span>
+        &nbsp;Close
+      </button>
+    </div>
+    <div class="m-body" id="mbody"></div>
+  </div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+const PROJ = [
+  {
+    cat:'Residential Exterior · Serra Gaúcha',
+    title:'Casa Serrana',
+    concept:'Concrete meeting the landscape in the last hour of afternoon light. The image was built around a single moment — the precise quality of golden light on raw material, and how silence becomes visible when shadow is given space to exist without interruption.',
+    r:['r1','r2','r3']
+  },
+  {
+    cat:'Interior Atmosphere · São Paulo',
+    title:'Forma Interior',
+    concept:'Morning light diffused through linen onto stone. Nothing placed for effect. The image focuses on the hour before the space is occupied — the materiality of surfaces before they bear the weight of use, memory, or presence.',
+    r:['r2','r3','r1']
+  },
+  {
+    cat:'Concept Imagery · São Paulo',
+    title:'Luz Apartment',
+    concept:'A study in controlled light deprivation. Produced in dialogue with the architect at schematic stage — before final plans were drawn. The aperture is not decoration. It is the entire argument of the project, made visible before the building exists.',
+    r:['r3','r1','r2']
+  }
+];
+
+const ov=document.getElementById('modal');
+const mb=document.getElementById('mbody');
+
+function open(i){
+  const p=PROJ[i];
+  mb.innerHTML=`
+    <span class="m-cat">${p.cat}</span>
+    <h2 class="m-title">${p.title}</h2>
+    <p class="m-concept">${p.concept}</p>
+    <div class="m-grid">
+      <div class="m-slot"><div class="m-fill render ${p.r[0]}"></div></div>
+      <div class="m-slot"><div class="m-fill render ${p.r[1]}"></div></div>
+      <div class="m-slot"><div class="m-fill render ${p.r[2]}"></div></div>
+    </div>`;
+  ov.classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function close(){
+  ov.classList.remove('open');
+  document.body.style.overflow='';
+}
+
+document.querySelectorAll('.case').forEach(el=>{
+  el.addEventListener('click',()=>open(+el.dataset.p));
+});
+document.getElementById('mclose').addEventListener('click',close);
+ov.addEventListener('click',e=>{if(e.target===ov)close();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+
+/* Header scroll + logo swap */
+const hdr=document.getElementById('hdr');
+const logo=document.getElementById('hdrLogo');
+const WH = 'assets/ara-logo-white.png';
+const CL = 'assets/ara-logo-color.png';
+window.addEventListener('scroll',()=>{
+  const s=scrollY>60;
+  hdr.classList.toggle('s',s);
+  logo.src=s?CL:WH;
+},{passive:true});
+
+/* Fade reveal — robust multi-trigger */
+function reveal(){
+  document.querySelectorAll('.f').forEach(function(el){
+    var rect = el.getBoundingClientRect();
+    if(rect.top < window.innerHeight - 40 && rect.bottom > 0){
+      el.classList.add('in');
+    }
+  });
+}
+// Fire on scroll
+window.addEventListener('scroll', reveal, {passive:true});
+window.addEventListener('resize', reveal, {passive:true});
+// Fire on load at multiple intervals to catch lazy paint
+reveal();
+setTimeout(reveal, 100);
+setTimeout(reveal, 400);
+setTimeout(reveal, 900);
+// IntersectionObserver as primary driver
+if('IntersectionObserver' in window){
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting) e.target.classList.add('in');
+    });
+  }, {rootMargin:'0px 0px -40px 0px', threshold:0.05});
+  document.querySelectorAll('.f').forEach(function(el){ io.observe(el); });
+}
+/* ─── i18n ─── */
+const T = {
+  en: {
+    nav_work:'Work', nav_studio:'Studio', nav_services:'Services', nav_contact:'Contact',
+    hero_eyebrow:'Boutique architectural visualization',
+    hero_stmt1:'Silence', hero_stmt2:'made visible.', hero_cta:'View Work →',
+    about_eyebrow:'The Studio',
+    about_pull1:'Architecture<br>interpreted,', about_pull2:'not merely<br>depicted.',
+    about_p1:'ARA Studio was founded on a single conviction: that a visualization is never neutral. Every image carries a position — on light, on atmosphere, on what architecture feels like before it is inhabited. We make that position deliberate.',
+    about_p2:'Our practice is slow by design. We read a project carefully, study its geometry and material logic, and then work to produce images that hold that logic inside them — images that feel earned, not generated.',
+    about_p3:'We collaborate with architects, interior designers and developers who understand that visualization is a form of thinking, not a finishing step.',
+    about_cta:'Work with us →',
+    stat1:'Projects visualized', stat2:'Years of practice', stat3:'Continents served',
+    port_eyebrow:'Selected Work', port_title1:'Case', port_title2:'Studies', port_cta:'Start a Project →',
+    p1_cat:'Residential Exterior · Serra Gaúcha', p1_concept:'Concrete meeting the landscape in the last hour of afternoon light. The image was built around a single moment — the precise quality of golden light on raw material, and how silence becomes visible when shadow is given space.',
+    p2_cat:'Interior Atmosphere · São Paulo', p2_concept:'Morning light diffused through linen onto stone. Nothing placed for effect. The image focuses on the hour before the space is occupied — the materiality of surfaces before they bear the weight of use.',
+    p3_cat:'Concept Imagery · São Paulo', p3_concept:'A study in controlled light deprivation. Produced in dialogue with the architect at schematic stage — before final plans were drawn. The aperture is not decoration. It is the entire argument of the project.',
+    view_case:'View Case Study',
+    svc_eyebrow:'What we do', svc_pull1:'Three disciplines.', svc_pull2:'One<br>attention.',
+    svc1_t:'Architectural Visualization', svc1_d:'High-resolution still imagery produced with the same degree of intention applied to the architecture itself. Light, framing and atmosphere are primary — technical precision follows, not the other way around.',
+    svc2_t:'Interior Atmosphere', svc2_d:'Interiors rendered through the logic of light and material rather than surface perfection. We work to produce images that feel inhabited — spaces that carry time, weight and atmosphere before anyone has entered them.',
+    svc3_t:'Concept Imagery', svc3_d:'Images produced at the thinking stage — not to present, but to test. Made in dialogue with the design, they help architects and designers understand what they are making before committing to it.',
+    contact_eyebrow:'Get in Touch', contact_title:'Available for<br><em>selected</em><br>projects worldwide',
+    contact_email:'Send an Email', footer_copy:'© 2025 ARA Studio. All rights reserved.',
+  },
+  pt: {
+    nav_work:'Trabalhos', nav_studio:'Estúdio', nav_services:'Serviços', nav_contact:'Contato',
+    hero_eyebrow:'Visualização arquitetônica boutique',
+    hero_stmt1:'Silêncio', hero_stmt2:'tornado visível.', hero_cta:'Ver Trabalhos →',
+    about_eyebrow:'O Estúdio',
+    about_pull1:'Arquitetura<br>interpretada,', about_pull2:'não apenas<br>representada.',
+    about_p1:'O ARA Studio foi fundado a partir de uma única convicção: que uma visualização nunca é neutra. Cada imagem carrega uma posição — sobre a luz, a atmosfera, sobre o que a arquitetura parece antes de ser habitada. Tornamos essa posição deliberada.',
+    about_p2:'Nossa prática é lenta por princípio. Lemos cada projeto com cuidado, estudamos sua geometria e lógica material, e trabalhamos para produzir imagens que guardem essa lógica em si — imagens que parecem conquistadas, não geradas.',
+    about_p3:'Colaboramos com arquitetos, designers de interiores e incorporadores que entendem que a visualização é uma forma de pensar, não uma etapa final.',
+    about_cta:'Trabalhe conosco →',
+    stat1:'Projetos visualizados', stat2:'Anos de prática', stat3:'Continentes atendidos',
+    port_eyebrow:'Trabalhos Selecionados', port_title1:'Estudos', port_title2:'de Caso', port_cta:'Iniciar um Projeto →',
+    p1_cat:'Exterior Residencial · Serra Gaúcha', p1_concept:'Concreto encontrando a paisagem na última hora de luz da tarde. A imagem foi construída em torno de um único momento — a qualidade precisa da luz dourada sobre a matéria bruta, e como o silêncio se torna visível quando a sombra tem espaço para existir.',
+    p2_cat:'Atmosfera Interior · São Paulo', p2_concept:'Luz da manhã difusa sobre linho cru e pedra. Nada posicionado por efeito. A imagem foca na hora antes do espaço ser ocupado — a materialidade das superfícies antes de suportarem o peso do uso.',
+    p3_cat:'Imagem Conceitual · São Paulo', p3_concept:'Um estudo em privação controlada de luz. Produzida em diálogo com o arquiteto na fase esquemática — antes dos planos finais serem desenhados. A abertura não é decoração. É o argumento inteiro do projeto.',
+    view_case:'Ver Estudo de Caso',
+    svc_eyebrow:'O que fazemos', svc_pull1:'Três disciplinas.', svc_pull2:'Uma<br>atenção.',
+    svc1_t:'Visualização Arquitetônica', svc1_d:'Imagens estáticas em alta resolução produzidas com o mesmo grau de intenção aplicado à própria arquitetura. Luz, enquadramento e atmosfera são primários — a precisão técnica vem depois, não o contrário.',
+    svc2_t:'Atmosfera de Interiores', svc2_d:'Interiores renderizados pela lógica da luz e do material, não pela perfeição de superfície. Trabalhamos para produzir imagens que parecem habitadas — espaços que carregam tempo, peso e atmosfera antes que alguém os tenha habitado.',
+    svc3_t:'Imagem Conceitual', svc3_d:'Imagens produzidas na fase de pensamento — não para apresentar, mas para testar. Feitas em diálogo com o projeto, ajudam arquitetos e designers a entender o que estão criando antes de se comprometerem.',
+    contact_eyebrow:'Entre em Contato', contact_title:'Disponível para<br><em>projetos selecionados</em><br>no mundo todo',
+    contact_email:'Enviar um E-mail', footer_copy:'© 2025 ARA Studio. Todos os direitos reservados.',
+  }
+};
+
+let currentLang = localStorage.getItem('ara_lang') || 'en';
+
+function setLang(lang) {
+  currentLang = lang;
+  localStorage.setItem('ara_lang', lang);
+  document.querySelectorAll('[data-i18n]').forEach(function(el) {
+    var key = el.getAttribute('data-i18n');
+    if (T[lang] && T[lang][key] !== undefined) el.innerHTML = T[lang][key];
+  });
+  document.getElementById('btnEN').classList.toggle('active', lang === 'en');
+  document.getElementById('btnPT').classList.toggle('active', lang === 'pt');
+  document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+  PROJ[0].cat = T[lang].p1_cat; PROJ[0].concept = T[lang].p1_concept;
+  PROJ[1].cat = T[lang].p2_cat; PROJ[1].concept = T[lang].p2_concept;
+  PROJ[2].cat = T[lang].p3_cat; PROJ[2].concept = T[lang].p3_concept;
+}
+
+setLang(currentLang);
+</script>
+</body>
+</html>
